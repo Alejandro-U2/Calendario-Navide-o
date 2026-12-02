@@ -8,6 +8,7 @@ import { DemoControls } from "./components/DemoControls";
 import { AdventTile } from "./components/AdventTile";
 import { RewardToast } from "./components/RewardToast";
 import { HowToModal, LoginModal, RewardsModal } from "./components/Modals";
+import { WelcomeEnvelopeModal } from "./components/WelcomeEnvelopeModal";
 
 const STORAGE_KEY = "merry_calendar_state_v2";
 
@@ -28,6 +29,7 @@ export default function App() {
           userName: typeof parsed.userName === "string" ? parsed.userName : "",
           snowEnabled: typeof parsed.snowEnabled === "boolean" ? parsed.snowEnabled : true,
           soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
+          hasSeenWelcome: typeof parsed.hasSeenWelcome === "boolean" ? parsed.hasSeenWelcome : false,
         };
       }
     } catch (e) {
@@ -42,6 +44,7 @@ export default function App() {
       userName: "",
       snowEnabled: true,
       soundEnabled: true,
+      hasSeenWelcome: false,
     };
   };
 
@@ -55,6 +58,7 @@ export default function App() {
   const [userName, setUserName] = useState(initial.userName);
   const [snowEnabled, setSnowEnabled] = useState(initial.snowEnabled);
   const [soundEnabled, setSoundEnabled] = useState(initial.soundEnabled);
+  const [hasSeenWelcome, setHasSeenWelcome] = useState(initial.hasSeenWelcome);
 
   const [filter, setFilter] = useState("all");
   const [activeReward, setActiveReward] = useState(null);
@@ -64,6 +68,7 @@ export default function App() {
   const [lockedNotice, setLockedNotice] = useState(null);
   const [confettiState, setConfettiState] = useState({ key: 0, isSpecial: false });
 
+  const [showWelcomeModal, setShowWelcomeModal] = useState(!initial.hasSeenWelcome);
   const [showRewardsModal, setShowRewardsModal] = useState(false);
   const [showHowToModal, setShowHowToModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -82,12 +87,13 @@ export default function App() {
           userName,
           snowEnabled,
           soundEnabled,
+          hasSeenWelcome,
         })
       );
     } catch (e) {
       console.warn("No se pudo guardar en localStorage:", e);
     }
-  }, [openedDays, favoriteDays, completedChallenges, demoMode, simulatedDay, userName, snowEnabled, soundEnabled]);
+  }, [openedDays, favoriteDays, completedChallenges, demoMode, simulatedDay, userName, snowEnabled, soundEnabled, hasSeenWelcome]);
 
   const currentDay = demoMode ? simulatedDay : systemDay;
 
@@ -310,7 +316,25 @@ export default function App() {
         }}
       />
 
-      <HowToModal isOpen={showHowToModal} onClose={() => setShowHowToModal(false)} />
+      <HowToModal
+        isOpen={showHowToModal}
+        onClose={() => setShowHowToModal(false)}
+        onReplayWelcome={() => setShowWelcomeModal(true)}
+      />
+
+      <WelcomeEnvelopeModal
+        isOpen={showWelcomeModal}
+        userName={userName}
+        onSkip={() => {
+          setHasSeenWelcome(true);
+          setShowWelcomeModal(false);
+        }}
+        onComplete={() => {
+          setHasSeenWelcome(true);
+          setShowWelcomeModal(false);
+          scrollToSection("calendario");
+        }}
+      />
 
       <LoginModal
         isOpen={showLoginModal}

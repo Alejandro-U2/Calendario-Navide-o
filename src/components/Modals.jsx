@@ -58,7 +58,7 @@ export function RewardsModal({ isOpen, openedDays, favoriteDays, onClose, onSele
   );
 }
 
-export function HowToModal({ isOpen, onClose }) {
+export function HowToModal({ isOpen, onClose, onReplayWelcome }) {
   if (!isOpen) return null;
 
   return (
@@ -97,6 +97,18 @@ export function HowToModal({ isOpen, onClose }) {
             <p>
               <strong>Modo Demo y Efectos:</strong> Usa el interruptor de Modo Demo para probar días bloqueados o el Día 24, y activa la nieve o los sonidos festivos en la barra superior.
             </p>
+          </div>
+          <div className="pt-2 border-t border-forest/15 flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onReplayWelcome();
+              }}
+              className="px-4 py-2 rounded-xl bg-forest text-cream text-xs font-bold hover:bg-xmas-mint transition-colors"
+            >
+              ✉️ Ver postal de bienvenida
+            </button>
           </div>
         </div>
       </div>
