@@ -117,6 +117,32 @@ body {
   animation: slideUpToast 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Animación de carta saliendo del sobre */
+@keyframes letterEmerge {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-letter-emerge {
+  animation: letterEmerge 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-perspective {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
 /* Scrollbar sutil */
 ::-webkit-scrollbar {
   width: 8px;
