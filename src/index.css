@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #1a4332;
+  color: #f7f1e1;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Outline / trazo en crema sin relleno para "ADVENT CALENDAR" */
+.advent-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #f7f1e1;
+  paint-order: stroke fill;
+  letter-spacing: 0.14em;
+}
+
+@media (min-width: 768px) {
+  .advent-outline {
+    -webkit-text-stroke: 2.5px #f7f1e1;
+  }
+}
+
+/* Fondo de destellos dorados */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+.sparkle-twinkle {
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Nevada suave en CSS para los copos */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  100% {
+    transform: translateY(108vh) translateX(var(--drift, 24px));
+    opacity: 0;
+  }
+}
+
+.snowflake-fall {
+  animation: snowfall var(--fall-dur, 10s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+}
+
+/* Animación al intentar abrir un día bloqueado */
+@keyframes tileShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-0.5deg); }
+  80% { transform: translateX(4px) rotate(0.5deg); }
+}
+
+.animate-shake {
+  animation: tileShake 0.42s ease-in-out;
+}
+
+/* Animación al abrir un día */
+@keyframes popOpen {
+  0% { transform: scale(0.92) rotateY(-12deg); }
+  55% { transform: scale(1.05) rotateY(4deg); }
+  100% { transform: scale(1) rotateY(0deg); }
+}
+
+.animate-pop-open {
+  animation: popOpen 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brillo suave para días disponibles */
+@keyframes availableGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.55), 0 10px 25px -8px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.95), 0 0 22px rgba(234, 179, 8, 0.45);
+  }
+}
+
+.available-card-glow {
+  animation: availableGlow 2.6s ease-in-out infinite;
+}
+
+/* Animación de entrada para la tarjeta/toast de recompensa */
+@keyframes slideUpToast {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: slideUpToast 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #123024;
+}
+::-webkit-scrollbar-thumb {
+  background: #34a08c;
+  border-radius: 999px;
+}
