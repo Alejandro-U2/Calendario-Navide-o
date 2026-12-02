@@ -203,17 +203,8 @@ export function WelcomeEnvelopeModal({ isOpen, userName, onComplete, onSkip }) {
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <span className="w-7 h-7 rounded-full bg-xmas-mint text-cream font-bold flex items-center justify-center shrink-0 mt-0.5">
-                        2
-                      </span>
-                      <p>
-                        <strong className="text-forest-dark">Guarda tus sorpresas y suma puntos:</strong> Copia tu código, marca favoritos con ❤️ y completa el reto diario para sumar <strong>+3 Puntos</strong> extra.
-                      </p>
-                    </div>
-
-                    <div className="flex items-start gap-3">
                       <span className="w-7 h-7 rounded-full bg-xmas-mustard text-forest-dark font-bold flex items-center justify-center shrink-0 mt-0.5">
-                        3
+                        2
                       </span>
                       <p>
                         <strong className="text-forest-dark">Descubre el Día 24:</strong> Completa el recorrido hasta Nochebuena para abrir la <strong>¡GRAN SORPRESA DE NAVIDAD!</strong>
