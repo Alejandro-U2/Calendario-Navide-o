@@ -1,7 +1,7 @@
 import React from "react";
 import { PatternBackground, TileIllustration } from "./PatternArt";
 
-export function AdventTile({ item, isOpened, isAvailable, isLocked, isShaking, isPopping, isFavorite, onClick }) {
+export function AdventTile({ item, isOpened, isAvailable, isLocked, isShaking, isPopping, onClick }) {
   return (
     <button
       type="button"
@@ -29,11 +29,6 @@ export function AdventTile({ item, isOpened, isAvailable, isLocked, isShaking, i
           <span className="font-slab text-2xl sm:text-3xl leading-none tracking-tight drop-shadow-sm">
             {item.day}
           </span>
-          {isFavorite && isOpened && (
-            <span title="Guardado en favoritos" className="text-xs leading-none">
-              ❤️
-            </span>
-          )}
         </div>
 
         {isOpened ? (
@@ -70,8 +65,20 @@ export function AdventTile({ item, isOpened, isAvailable, isLocked, isShaking, i
       </div>
 
       {/* Ilustración temática central */}
-      <div className="relative z-10 flex-1 flex items-center justify-center my-1 transition-transform duration-200 group-hover:scale-110">
-        <TileIllustration icon={item.icon} color={item.textColor} isSpecial={item.isSpecial} />
+      <div className="relative z-10 flex-1 flex items-center justify-center my-1">
+        <span
+          aria-hidden="true"
+          className="absolute w-[78px] h-[78px] sm:w-[88px] sm:h-[88px] rounded-full border border-white/30 bg-[radial-gradient(circle_at_35%_28%,rgba(255,255,255,0.32),rgba(255,255,255,0.08)_58%,rgba(0,0,0,0.08))] shadow-[inset_0_2px_8px_rgba(255,255,255,0.18),0_5px_12px_rgba(0,0,0,0.12)]"
+        />
+        <span aria-hidden="true" className="absolute top-2 right-[calc(50%-40px)] text-xmas-gold text-sm drop-shadow">
+          ✦
+        </span>
+        <span aria-hidden="true" className="absolute bottom-2 left-[calc(50%-43px)] text-cream/75 text-[10px] drop-shadow">
+          ✧
+        </span>
+        <div className="relative transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+          <TileIllustration icon={item.icon} color={item.textColor} isSpecial={item.isSpecial} />
+        </div>
       </div>
 
       {/* Pie de tarjeta / Insignia especial día 24 */}
@@ -82,7 +89,7 @@ export function AdventTile({ item, isOpened, isAvailable, isLocked, isShaking, i
           </div>
         ) : (
           <div className="flex items-center justify-between text-[11px] font-bold opacity-85">
-            <span>{isOpened ? "Ver código" : isLocked ? "Próximamente" : "Disponible"}</span>
+            <span>{isOpened ? "Ver regalo" : isLocked ? "Próximamente" : "Disponible"}</span>
             {isOpened && <span className="underline">Abrir</span>}
           </div>
         )}

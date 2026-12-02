@@ -8,10 +8,10 @@ Aplicación web interactiva de **Calendario de Adviento de 24 días** construida
 - **Interactividad enriquecida:**
   - ❄️ **Nevada opcional** y **confeti festivo** en Canvas al abrir cada regalo.
   - 🔔 **Efectos de sonido navideños** sintetizados con Web Audio API (activables/silenciables desde la barra).
-  - 🎯 **Retos y datos curiosos diarios** en cada casilla para ganar `+3 Puntos` extra.
-  - ❤️ **Favoritos y cartera de premios** (`Premios Diarios`) con copiado rápido de códigos.
+  - 🎯 **Mensajes, retos y datos curiosos diarios** presentados como texto al abrir cada regalo.
+  - 🎁 **Premios Diarios** muestra en texto las sorpresas que ya abriste, sin códigos ni acciones de copiado.
   - 🔍 **Filtros de vista** (`Todos`, `Disponibles`, `Abiertos`, `Bloqueados`).
-- **Modo Demo + Persistencia:** Guarda días abiertos, favoritos, retos completados, sesión y preferencias en `localStorage`, e incluye un selector de día simulado para probar cualquier fecha al instante.
+- **Persistencia:** Guarda los días abiertos, la sesión y las preferencias en `localStorage`.
 
 ## 📂 Estructura del proyecto
 
@@ -26,18 +26,18 @@ Aplicación web interactiva de **Calendario de Adviento de 24 días** construida
     ├── index.css
     ├── main.jsx
     ├── data/
-    │   └── adventDays.js          # Datos de los 24 días, códigos, curiosidades y retos
+    │   └── adventDays.js          # Textos de las 24 sorpresas, curiosidades y retos
     ├── utils/
     │   └── soundEffects.js        # Sonidos festivos con Web Audio API
     └── components/
         ├── AdventTile.jsx         # Casilla interactiva de cada día
         ├── BackgroundEffects.jsx  # Destellos, nevada y confeti en Canvas
-        ├── DemoControls.jsx       # Modo Demo, selector de día y filtros
+        ├── CalendarFilters.jsx   # Filtros de estado del calendario
         ├── HeroProgress.jsx       # Título y barra de progreso dorada
         ├── Modals.jsx             # Premios Diarios, Cómo Jugar e Iniciar Sesión
         ├── Navbar.jsx             # Barra superior con controles y puntos
         ├── PatternArt.jsx         # Patrones e ilustraciones SVG
-        └── RewardToast.jsx        # Panel flotante de recompensa y reto diario
+        └── RewardToast.jsx        # Carta centrada con el texto de cada regalo
 ```
 
 ## 🚀 Desarrollo local

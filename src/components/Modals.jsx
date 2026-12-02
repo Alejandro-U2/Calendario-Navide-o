@@ -1,7 +1,7 @@
 import React from "react";
 import { ADVENT_DAYS } from "../data/adventDays";
 
-export function RewardsModal({ isOpen, openedDays, favoriteDays, onClose, onSelectAndCopy }) {
+export function RewardsModal({ isOpen, openedDays, onClose }) {
   if (!isOpen) return null;
 
   return (
@@ -26,11 +26,10 @@ export function RewardsModal({ isOpen, openedDays, favoriteDays, onClose, onSele
             openedDays.map((d) => {
               const reward = ADVENT_DAYS.find((x) => x.day === d);
               if (!reward) return null;
-              const isFav = favoriteDays.includes(d);
               return (
                 <div
                   key={d}
-                  className="p-4 rounded-xl border border-forest/15 bg-white/75 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-4 rounded-xl border border-forest/15 bg-white/75"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -38,16 +37,9 @@ export function RewardsModal({ isOpen, openedDays, favoriteDays, onClose, onSele
                         Día {reward.day}
                       </span>
                       <h3 className="font-bold text-sm text-forest-dark">{reward.rewardTitle}</h3>
-                      {isFav && <span title="Favorito">❤️</span>}
                     </div>
                     <p className="text-xs text-forest/80 mt-1">{reward.rewardDescription}</p>
                   </div>
-                  <button
-                    onClick={() => onSelectAndCopy(reward)}
-                    className="shrink-0 px-3 py-1.5 rounded-lg bg-forest text-cream text-xs font-mono font-bold hover:bg-xmas-mint transition-colors"
-                  >
-                    {reward.code} • Copiar
-                  </button>
                 </div>
               );
             })
@@ -87,7 +79,7 @@ export function HowToModal({ isOpen, onClose, onReplayWelcome }) {
               2
             </span>
             <p>
-              <strong>Suma puntos y completa retos:</strong> Al abrir cada regalo sumas puntos base y puedes completar el reto diario para ganar <strong>+3 Puntos extra</strong>.
+              <strong>Descubre cada sorpresa:</strong> Al abrir una casilla disponible recibes sus puntos y puedes leer la sorpresa, el dato curioso y el reto del día.
             </p>
           </div>
           <div className="flex gap-3">
@@ -95,7 +87,7 @@ export function HowToModal({ isOpen, onClose, onReplayWelcome }) {
               3
             </span>
             <p>
-              <strong>Modo Demo y Efectos:</strong> Usa el interruptor de Modo Demo para probar días bloqueados o el Día 24, y activa la nieve o los sonidos festivos en la barra superior.
+              <strong>Efectos:</strong> Activa o desactiva la nieve y los sonidos festivos desde la barra superior.
             </p>
           </div>
           <div className="pt-2 border-t border-forest/15 flex justify-end">

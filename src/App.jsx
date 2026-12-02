@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ADVENT_DAYS, getSystemAdventDay } from "./data/adventDays";
-import { playCopySound, playLockedSound, playOpenGiftSound } from "./utils/soundEffects";
+import { playLockedSound, playOpenGiftSound } from "./utils/soundEffects";
 import { BackgroundSparkles, ConfettiBurst } from "./components/BackgroundEffects";
 import { Navbar } from "./components/Navbar";
 import { HeroProgress } from "./components/HeroProgress";
-import { DemoControls } from "./components/DemoControls";
+import { CalendarFilters } from "./components/CalendarFilters";
 import { AdventTile } from "./components/AdventTile";
 import { RewardToast } from "./components/RewardToast";
 import { HowToModal, LoginModal, RewardsModal } from "./components/Modals";
@@ -22,10 +22,6 @@ export default function App() {
         const parsed = JSON.parse(raw);
         return {
           openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : [],
-          favoriteDays: Array.isArray(parsed.favoriteDays) ? parsed.favoriteDays : [],
-          completedChallenges: Array.isArray(parsed.completedChallenges) ? parsed.completedChallenges : [],
-          demoMode: typeof parsed.demoMode === "boolean" ? parsed.demoMode : systemDay === 0,
-          simulatedDay: typeof parsed.simulatedDay === "number" ? parsed.simulatedDay : Math.max(1, systemDay || 8),
           userName: typeof parsed.userName === "string" ? parsed.userName : "",
           snowEnabled: typeof parsed.snowEnabled === "boolean" ? parsed.snowEnabled : true,
           soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
@@ -37,10 +33,6 @@ export default function App() {
     }
     return {
       openedDays: [],
-      favoriteDays: [],
-      completedChallenges: [],
-      demoMode: systemDay === 0,
-      simulatedDay: systemDay > 0 ? systemDay : 8,
       userName: "",
       snowEnabled: true,
       soundEnabled: true,
@@ -51,10 +43,6 @@ export default function App() {
   const initial = useMemo(loadSavedState, []);
 
   const [openedDays, setOpenedDays] = useState(initial.openedDays);
-  const [favoriteDays, setFavoriteDays] = useState(initial.favoriteDays);
-  const [completedChallenges, setCompletedChallenges] = useState(initial.completedChallenges);
-  const [demoMode, setDemoMode] = useState(initial.demoMode);
-  const [simulatedDay, setSimulatedDay] = useState(initial.simulatedDay);
   const [userName, setUserName] = useState(initial.userName);
   const [snowEnabled, setSnowEnabled] = useState(initial.snowEnabled);
   const [soundEnabled, setSoundEnabled] = useState(initial.soundEnabled);
@@ -62,7 +50,6 @@ export default function App() {
 
   const [filter, setFilter] = useState("all");
   const [activeReward, setActiveReward] = useState(null);
-  const [copiedCode, setCopiedCode] = useState(false);
   const [shakingDay, setShakingDay] = useState(null);
   const [justOpenedDay, setJustOpenedDay] = useState(null);
   const [lockedNotice, setLockedNotice] = useState(null);
@@ -80,10 +67,6 @@ export default function App() {
         STORAGE_KEY,
         JSON.stringify({
           openedDays,
-          favoriteDays,
-          completedChallenges,
-          demoMode,
-          simulatedDay,
           userName,
           snowEnabled,
           soundEnabled,
@@ -93,18 +76,18 @@ export default function App() {
     } catch (e) {
       console.warn("No se pudo guardar en localStorage:", e);
     }
-  }, [openedDays, favoriteDays, completedChallenges, demoMode, simulatedDay, userName, snowEnabled, soundEnabled, hasSeenWelcome]);
+  }, [openedDays, userName, snowEnabled, soundEnabled, hasSeenWelcome]);
 
-  const currentDay = demoMode ? simulatedDay : systemDay;
+  const currentDay = systemDay;
 
-  // 2 puntos de bienvenida + puntos por regalo abierto + 3 por cada reto diario completado
+  // 2 puntos de bienvenida más los puntos de los regalos abiertos
   const totalPoints = useMemo(() => {
     const giftPoints = openedDays.reduce((acc, dayNum) => {
       const found = ADVENT_DAYS.find((d) => d.day === dayNum);
       return acc + (found ? found.pointsBonus : 5);
     }, 0);
-    return 2 + giftPoints + completedChallenges.length * 3;
-  }, [openedDays, completedChallenges]);
+    return 2 + giftPoints;
+  }, [openedDays]);
 
   const progressPercent = Math.round((openedDays.length / 24) * 100);
 
@@ -128,11 +111,7 @@ export default function App() {
     if (!isAvailable && !isOpened) {
       if (soundEnabled) playLockedSound();
       setShakingDay(item.day);
-      setLockedNotice(
-        demoMode
-          ? `El Día ${item.day} está bloqueado. Sube el selector de "Día actual" a ${item.day} o más para probarlo.`
-          : `El Día ${item.day} se desbloqueará el ${item.day} de diciembre. ¡Activa el Modo Demo si quieres probarlo hoy!`
-      );
+      setLockedNotice(`El Día ${item.day} se desbloqueará el ${item.day} de diciembre.`);
       setTimeout(() => setShakingDay(null), 460);
       return;
     }
@@ -148,48 +127,6 @@ export default function App() {
     }
 
     setActiveReward(item);
-    setCopiedCode(false);
-  };
-
-  const handleCopyCode = async (code) => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    if (soundEnabled) playCopySound();
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2200);
-  };
-
-  const handleToggleFavorite = (dayNum) => {
-    setFavoriteDays((prev) =>
-      prev.includes(dayNum) ? prev.filter((d) => d !== dayNum) : [...prev, dayNum]
-    );
-  };
-
-  const handleToggleChallenge = (dayNum) => {
-    setCompletedChallenges((prev) =>
-      prev.includes(dayNum) ? prev.filter((d) => d !== dayNum) : [...prev, dayNum]
-    );
-  };
-
-  const handleUnlockAllDemo = () => {
-    setDemoMode(true);
-    setSimulatedDay(24);
-  };
-
-  const handleResetProgress = () => {
-    setOpenedDays([]);
-    setFavoriteDays([]);
-    setCompletedChallenges([]);
-    setActiveReward(null);
-    setLockedNotice(null);
   };
 
   const handleLoginSubmit = (e) => {
@@ -228,16 +165,9 @@ export default function App() {
       <main id="inicio" className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24">
         <HeroProgress currentDay={currentDay} openedCount={openedDays.length} progressPercent={progressPercent} />
 
-        <DemoControls
-          demoMode={demoMode}
-          simulatedDay={simulatedDay}
-          systemDay={systemDay}
+        <CalendarFilters
           filter={filter}
-          onToggleDemo={() => setDemoMode((v) => !v)}
-          onChangeSimulatedDay={setSimulatedDay}
           onChangeFilter={setFilter}
-          onUnlockAll={handleUnlockAllDemo}
-          onReset={handleResetProgress}
         />
 
         {lockedNotice && (
@@ -284,7 +214,6 @@ export default function App() {
                     isLocked={isLocked}
                     isShaking={shakingDay === item.day}
                     isPopping={justOpenedDay === item.day}
-                    isFavorite={favoriteDays.includes(item.day)}
                     onClick={handleTileClick}
                   />
                 );
@@ -296,24 +225,13 @@ export default function App() {
 
       <RewardToast
         activeReward={activeReward}
-        copiedCode={copiedCode}
-        isFavorite={activeReward ? favoriteDays.includes(activeReward.day) : false}
-        isChallengeDone={activeReward ? completedChallenges.includes(activeReward.day) : false}
-        onCopyCode={handleCopyCode}
-        onToggleFavorite={handleToggleFavorite}
-        onToggleChallenge={handleToggleChallenge}
         onClose={() => setActiveReward(null)}
       />
 
       <RewardsModal
         isOpen={showRewardsModal}
         openedDays={openedDays}
-        favoriteDays={favoriteDays}
         onClose={() => setShowRewardsModal(false)}
-        onSelectAndCopy={(reward) => {
-          setActiveReward(reward);
-          handleCopyCode(reward.code);
-        }}
       />
 
       <HowToModal

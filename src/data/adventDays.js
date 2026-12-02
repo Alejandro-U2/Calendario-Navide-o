@@ -1,5 +1,5 @@
 // Arreglo de datos con los 24 días del Calendario de Adviento
-// Cada día conserva su paleta, patrón, recompensa, código, icono y un dato/reto navideño interactivo.
+// Cada día conserva su paleta, patrón, recompensa e información navideña.
 export const ADVENT_DAYS = [
   {
     day: 1,
@@ -9,11 +9,8 @@ export const ADVENT_DAYS = [
     icon: "tree",
     rewardTitle: "Bienvenida Navideña",
     rewardDescription:
-      "Arranca diciembre con un 15% de descuento en toda la colección de invierno y envío estándar gratis.",
-    code: "NAVIDAD15",
+      "¡Bienvenida a la Navidad! Espero que este calendario te regale una sonrisa cada día. Tu primer regalo es un cupón para ir a tomar un matcha. Guarda esta tarjeta y preséntala para canjear tu bebida. ¡Feliz Navidad!",
     isSpecial: false,
-    funFact: "El primer árbol de Navidad decorado con velas documentado data de Riga en el siglo XVI.",
-    challenge: "Escribe tu primer deseo de diciembre o prepara tu bebida caliente favorita.",
     pointsBonus: 5,
   },
   {
@@ -25,7 +22,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Envoltorio Festivo Gratis",
     rewardDescription:
       "Añade papel de regalo artesanal y tarjeta personalizada sin costo adicional en tu próximo pedido.",
-    code: "REGALO02",
     isSpecial: false,
     funFact: "En Japón, envolver regalos con tela (Furoshiki) es una tradición elegante y ecológica.",
     challenge: "Envía un mensaje bonito a alguien con quien no hablas hace meses.",
@@ -40,7 +36,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Dulce Bastón de Menta",
     rewardDescription:
       "Llévate un set de 2 chocolates artesanales de menta gratis en compras mayores a $35.",
-    code: "MENTA03",
     isSpecial: false,
     funFact: "Los bastones de caramelo eran originalmente blancos; las rayas rojas se popularizaron hacia 1900.",
     challenge: "Comparte un dulce o galleta con alguien cercano hoy.",
@@ -55,7 +50,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Estrella Dorada x2 Puntos",
     rewardDescription:
       "Duplica todos los puntos Merry Rewards acumulados durante las próximas 24 horas.",
-    code: "ESTRELLA2X",
     isSpecial: false,
     funFact: "La estrella en la punta del árbol simboliza guía, esperanza y buenos deseos para el año nuevo.",
     challenge: "Anota tres cosas por las que estés agradecido este año.",
@@ -70,7 +64,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Expreso Polar Envío Flash",
     rewardDescription:
       "Envío exprés gratuito en 24 horas para que tus detalles navideños lleguen a tiempo.",
-    code: "EXPRESO05",
     isSpecial: false,
     funFact: "Muchos pueblos europeos montan trenes en miniatura alrededor del árbol navideño desde 1890.",
     challenge: "Arma una playlist navideña de al menos 5 canciones para escuchar hoy.",
@@ -85,7 +78,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Campanas de Invierno",
     rewardDescription:
       "Desbloquea un 20% de descuento en adornos, velas aromáticas y decoración para el árbol.",
-    code: "CAMPANA20",
     isSpecial: false,
     funFact: "'Jingle Bells' fue compuesta en 1857 originalmente para el Día de Acción de Gracias.",
     challenge: "Pon un toque navideño en tu escritorio o espacio de trabajo.",
@@ -100,7 +92,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Taller de Jengibre",
     rewardDescription:
       "Recibe nuestro recetario digital ilustrado + 10% extra en utensilios de repostería navideña.",
-    code: "JENGIBRE10",
     isSpecial: false,
     funFact: "La primera casa de pan de jengibre famosa se inspiró en el cuento de Hansel y Gretel.",
     challenge: "Planea una tarde de horneado o cocina casera para este fin de semana.",
@@ -115,7 +106,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Luz de Nochebuena",
     rewardDescription:
       "2x1 en velas aromáticas de canela, pino alpino y vainilla tostada.",
-    code: "VELA2X1",
     isSpecial: false,
     funFact: "Las cuatro velas tradicionales de Adviento representan esperanza, paz, alegría y amor.",
     challenge: "Enciende una vela o luz cálida y tómate 10 minutos de descanso sin pantallas.",
@@ -130,7 +120,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Calcetín Sorpresa",
     rewardDescription:
       "Ahorra $10 USD directos en compras de calcetines navideños, pantuflas y textiles.",
-    code: "CALCETIN10",
     isSpecial: false,
     funFact: "Colgar calcetines junto a la chimenea nació de una leyenda sobre monedas de oro secándose al calor.",
     challenge: "Usa tus calcetines más cómodos o coloridos del armario.",
@@ -145,7 +134,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Corona de Pino Real",
     rewardDescription:
       "18% de descuento en coronas artesanales, guirnaldas y centros de mesa festivos.",
-    code: "CORONA18",
     isSpecial: false,
     funFact: "Las coronas circulares simbolizan la continuidad y la bienvenida cálida en la puerta del hogar.",
     challenge: "Sal a dar una caminata corta y observa las luces navideñas de tu barrio.",
@@ -160,7 +148,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Primera Nevada",
     rewardDescription:
       "Acceso anticipado a la colección edición limitada 'Bosque Nevado' + 15% OFF.",
-    code: "NIEVE15",
     isSpecial: false,
     funFact: "Aunque existen trillones de cristales de nieve, su simetría hexagonal depende de la molécula de agua.",
     challenge: "Activa el botón de 'Nevada' arriba en la barra para ver caer copos en tu pantalla.",
@@ -175,7 +162,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Esfera Coleccionable",
     rewardDescription:
       "Te regalamos una esfera pintada a mano edición 2026 con tu próxima compra.",
-    code: "ESFERA12",
     isSpecial: false,
     funFact: "¡Llegaste a la mitad del calendario! Las primeras esferas de vidrio soplado surgieron en Lauscha, Alemania.",
     challenge: "Elige tu adorno favorito de Navidad y recuerda por qué es especial.",
@@ -190,7 +176,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Taza de Chocolate Caliente",
     rewardDescription:
       "25% de descuento en tazas térmicas, infusiones especiadas y sets de cacao.",
-    code: "CACAO25",
     isSpecial: false,
     funFact: "Agregar una pizca de canela o naranja rallada potencia el aroma del cacao caliente.",
     challenge: "Prepárate una taza de chocolate, té chai o café especiado.",
@@ -205,7 +190,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Muñeco de Nieve Alegre",
     rewardDescription:
       "Llévate 3x2 en suéteres tejidos y bufandas de lana merino.",
-    code: "ABRIGO3X2",
     isSpecial: false,
     funFact: "El muñeco de nieve más alto del mundo medía más de 37 metros y se construyó en Maine, EE. UU.",
     challenge: "Saca tu suéter más abrigador o festivo para el día de hoy.",
@@ -220,7 +204,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Guardia del Cascanueces",
     rewardDescription:
       "$15 USD de bonificación en pedidos superiores a $75 USD en figuras coleccionables.",
-    code: "GUARDIA15",
     isSpecial: false,
     funFact: "En el folclore alemán, los cascanueces se regalan como amuletos de buena suerte y protección.",
     challenge: "Escucha un fragmento de la suite 'El Cascanueces' de Tchaikovsky.",
@@ -235,7 +218,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Manoplas de Lana",
     rewardDescription:
       "20% de descuento en accesorios de invierno: gorros, guantes y calcetas térmicas.",
-    code: "MANOPLA20",
     isSpecial: false,
     funFact: "Las manoplas abrigan más que los guantes porque los dedos comparten calor entre sí.",
     challenge: "Dona o separa una prenda de abrigo en buen estado que ya no uses.",
@@ -250,7 +232,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Reno de Nariz Roja",
     rewardDescription:
       "Envío prioritario sin mínimo de compra + sticker pack navideño de regalo.",
-    code: "RENO17",
     isSpecial: false,
     funFact: "En el Ártico real, los ojos de los renos cambian de dorado a azul en invierno para ver mejor en la penumbra.",
     challenge: "Ve una película clásica de Navidad en familia o con amigos.",
@@ -265,7 +246,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Bosque Encantado",
     rewardDescription:
       "22% de descuento en árboles miniatura, luces LED cálidas y bases doradas.",
-    code: "BOSQUE22",
     isSpecial: false,
     funFact: "El aroma fresco del pino proviene de compuestos naturales llamados fitoncidas que ayudan a relajarse.",
     challenge: "Toma una foto a las luces o decoración navideña de tu casa.",
@@ -280,7 +260,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Trineo de Medianoche",
     rewardDescription:
       "Bono regalo de $20 USD aplicable en packs familiares y cajas gourmet.",
-    code: "TRINEO20",
     isSpecial: false,
     funFact: "Quedan solo 5 días para Nochebuena: momento ideal para revisar tu lista de tarjetas y detalles.",
     challenge: "Escribe una nota de agradecimiento a mano para alguien especial.",
@@ -295,7 +274,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Taller de los Elfos",
     rewardDescription:
       "30% de descuento en juguetes de madera, juegos de mesa y rompecabezas.",
-    code: "ELFOS30",
     isSpecial: false,
     funFact: "Los juegos de mesa en diciembre son una de las tradiciones familiares más recordadas en todo el mundo.",
     challenge: "Organiza una partida rápida de juegos de mesa o trivia esta noche.",
@@ -310,10 +288,9 @@ export const ADVENT_DAYS = [
     rewardTitle: "Solsticio de Invierno",
     rewardDescription:
       "Gift Card sorpresa de $12 USD para compartir con quien tú elijas.",
-    code: "SOLSTICIO12",
     isSpecial: false,
     funFact: "El 21 de diciembre marca el solsticio: a partir de hoy los días empiezan a alargarse poco a poco.",
-    challenge: "Comparte uno de tus códigos desbloqueados o recomienda algo bonito a un amigo.",
+    challenge: "Recomienda algo bonito a un amigo.",
     pointsBonus: 5,
   },
   {
@@ -325,7 +302,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Último Tren a Polo Norte",
     rewardDescription:
       "25% OFF en toda la tienda + entrega garantizada antes de Nochebuena.",
-    code: "TREN25",
     isSpecial: false,
     funFact: "Los trenes navideños iluminados recorren decenas de ciudades cada diciembre en eventos benéficos.",
     challenge: "Prepara los últimos envoltorios o detalles antes del gran día.",
@@ -340,7 +316,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "Víspera Brillante",
     rewardDescription:
       "35% de descuento en la categoría Premium y +15 Puntos Merry extra.",
-    code: "VISPERA35",
     isSpecial: false,
     funFact: "En varios países nórdicos, el 23 de diciembre se celebra la 'Pequeña Nochebuena' decorando juntos.",
     challenge: "Deja todo listo para disfrutar una Nochebuena tranquila mañana.",
@@ -355,7 +330,6 @@ export const ADVENT_DAYS = [
     rewardTitle: "¡GRAN SORPRESA DE NAVIDAD!",
     rewardDescription:
       "Has completado el Calendario de Adviento. Disfruta un 50% de descuento VIP + Caja Misteriosa Navideña de regalo.",
-    code: "GRANNAVIDAD50",
     isSpecial: true,
     funFact: "¡Feliz Nochebuena! Hoy culminan los 24 días de Adviento con la recompensa mayor.",
     challenge: "Brinda, sonríe y celebra la magia de estas fiestas con los tuyos.",

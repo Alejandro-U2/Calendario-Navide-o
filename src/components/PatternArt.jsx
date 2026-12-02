@@ -110,7 +110,9 @@ export function PatternBackground({ day, pattern, color, isSpecial }) {
 }
 
 export function TileIllustration({ icon, color, isSpecial }) {
-  const cls = isSpecial ? "w-14 h-14 sm:w-16 sm:h-16 drop-shadow-md" : "w-12 h-12 sm:w-14 sm:h-14";
+  const cls = isSpecial
+    ? "w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] drop-shadow-[0_7px_5px_rgba(0,0,0,0.28)]"
+    : "w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] drop-shadow-[0_6px_4px_rgba(0,0,0,0.25)]";
 
   switch (icon) {
     case "tree":
@@ -136,8 +138,10 @@ export function TileIllustration({ icon, color, isSpecial }) {
     case "candy":
       return (
         <svg viewBox="0 0 64 64" className={cls} fill="none">
-          <path d="M24 24 C24 12, 42 12, 42 24 L42 54" stroke={color} strokeWidth="8" strokeLinecap="round" />
-          <path d="M24 24 C24 12, 42 12, 42 24 L42 54" stroke="#F7F1E1" strokeWidth="4" strokeDasharray="5 6" strokeLinecap="round" />
+          <path d="M21 54 V25 C21 9 37 4 47 10 C52 13 54 18 54 25 V30" stroke="#1A4332" strokeOpacity="0.24" strokeWidth="16" strokeLinecap="round" />
+          <path d="M21 54 V25 C21 9 37 4 47 10 C52 13 54 18 54 25 V30" stroke="#F7F1E1" strokeWidth="12" strokeLinecap="round" />
+          <path d="M16 46 L26 40 M16 34 L26 28 M27 11 L33 17 M38 6 L40 14 M49 11 L43 18 M53 22 L46 24" stroke="#C82828" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="23" cy="54" r="3" fill="#F7F1E1" />
         </svg>
       );
     case "star":

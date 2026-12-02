@@ -56,10 +56,3 @@ export function playLockedSound() {
   playTone(ctx, 220, 0, 0.12, "sine", 0.08);
   playTone(ctx, 185, 0.08, 0.15, "sine", 0.07);
 }
-
-export function playCopySound() {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  playTone(ctx, 880, 0, 0.12, "sine", 0.08);
-  playTone(ctx, 1174.66, 0.06, 0.16, "sine", 0.08);
-}
