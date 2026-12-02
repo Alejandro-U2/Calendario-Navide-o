@@ -27,9 +27,14 @@ export function WelcomeEnvelopeModal({ isOpen, userName, onComplete, onSkip }) {
       role="dialog"
       aria-modal="true"
       aria-label="Sobre navideño de bienvenida"
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-forest/50 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
     >
-      <div className="relative w-full max-w-lg my-auto">
+      {/* Halo verde suave detrás del sobre */}
+      <div
+        className="pointer-events-none fixed w-[460px] h-[460px] rounded-full bg-xmas-mint/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 w-full max-w-lg my-auto">
         {/* Botón cerrar discreto en esquina superior */}
         <button
           type="button"
