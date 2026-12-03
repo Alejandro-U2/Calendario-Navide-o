@@ -19,12 +19,10 @@ export const ADVENT_DAYS = [
     textColor: "#1A4332",
     pattern: "argyle",
     icon: "gift",
-    rewardTitle: "Envoltorio Festivo Gratis",
+    rewardTitle: "Tarde de pintura y película",
     rewardDescription:
-      "Añade papel de regalo artesanal y tarjeta personalizada sin costo adicional en tu próximo pedido.",
+      "¡Prepara tus colores, mi amor! Pintaremos un dibujo juntos mientras vemos una peli. Me hace mucha ilusión compartir esta tarde contigo; será un recuerdo navideño muy bonito para nosotros.",
     isSpecial: false,
-    funFact: "En Japón, envolver regalos con tela (Furoshiki) es una tradición elegante y ecológica.",
-    challenge: "Envía un mensaje bonito a alguien con quien no hablas hace meses.",
     pointsBonus: 5,
   },
   {

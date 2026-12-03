@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import matchaCouponImage from "../assets/matcha-coupon.jpeg?no-inline";
 
+const printableDrawingImage = `${import.meta.env.BASE_URL}img/mickey-navidad.jfif`;
+
 export function RewardToast({
   activeReward,
   onClose,
@@ -94,6 +96,29 @@ export function RewardToast({
                   </p>
                 </>
               )}
+            </div>
+          )}
+
+          {activeReward.day === 2 && (
+            <div className="space-y-3">
+              <img
+                src={printableDrawingImage}
+                alt="Dibujo navideño para colorear"
+                className="max-h-96 w-full rounded-xl border border-forest/10 bg-white object-contain"
+              />
+              <p className="text-center text-sm text-forest/90">
+                Presiona Descargar para guardar el dibujo e imprimirlo. ¡Qué emoción compartir esta tarde contigo!
+              </p>
+              <a
+                href={printableDrawingImage}
+                download="dibujo-navideno-para-colorear.jfif"
+                className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-forest text-cream text-sm font-bold hover:bg-xmas-mint transition-colors"
+              >
+                <svg viewBox="0 0 20 20" className="w-5 h-5 fill-current" aria-hidden="true">
+                  <path d="M10 2a1 1 0 011 1v7.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 10.586V3a1 1 0 011-1zM4 14a1 1 0 011 1v1h10v-1a1 1 0 112 0v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2a1 1 0 011-1z" />
+                </svg>
+                Descargar dibujo
+              </a>
             </div>
           )}
 
