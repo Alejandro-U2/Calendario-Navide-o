@@ -31,12 +31,10 @@ export const ADVENT_DAYS = [
     textColor: "#F7F1E1",
     pattern: "knit",
     icon: "candy",
-    rewardTitle: "Dulce Bastón de Menta",
+    rewardTitle: "Sigamos pintando juntos",
     rewardDescription:
-      "Llévate un set de 2 chocolates artesanales de menta gratis en compras mayores a $35.",
+      "Mi amor, cada momento contigo hace que hasta los días más sencillos se vuelvan especiales. Hoy completemos juntos el dibujo que empezamos ayer y llenémoslo de color, risas y mucho amor.",
     isSpecial: false,
-    funFact: "Los bastones de caramelo eran originalmente blancos; las rayas rojas se popularizaron hacia 1900.",
-    challenge: "Comparte un dulce o galleta con alguien cercano hoy.",
     pointsBonus: 5,
   },
   {
